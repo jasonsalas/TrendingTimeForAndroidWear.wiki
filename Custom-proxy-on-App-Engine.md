@@ -10,7 +10,6 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 ***
 
 ### Code
-        
         `def get(self):
 		if memcache.get("cached_trends") is None:
 			memcache.add(key="cached_trends", value=self.get_twitter_trending_topics(), time=3420)
@@ -39,8 +38,6 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 		data = json.loads(TWITTER_JSON.get_Response())
 		response_trends = ""
 		for trend in data[0]["trends"][:5]:
-			response_trends += (trend["name"] + ";")
-			
-		return response_trends
-		
+			response_trends += (trend["name"] + ";")	
+		return response_trends		
 application = webapp2.WSGIApplication([ ("/", TwitterTrendsProxyHandler), ], debug=False)`
