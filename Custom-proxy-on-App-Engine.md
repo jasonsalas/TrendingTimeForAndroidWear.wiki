@@ -12,13 +12,11 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 ### Code
 `import webapp2
 import json
-
 from temboo.Library.Twitter.Trends import Place
 from temboo.core.session import TembooSession
+from google.appengine.api import memcache`
 
-from google.appengine.api import memcache
-
-class TwitterTrendsProxyHandler(webapp2.RequestHandler):
+`class TwitterTrendsProxyHandler(webapp2.RequestHandler):
 	def get(self):
 		if memcache.get("cached_trends") is None:
 			# caches the trending topics from the Twitter API for 57 minutes 
