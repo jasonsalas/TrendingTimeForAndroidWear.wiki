@@ -8,15 +8,7 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 ***
 
 ### Code
-`import webapp2
-import json
-
-from temboo.Library.Twitter.Trends import Place
-from temboo.core.session import TembooSession
-
-from google.appengine.api import memcache
-
-class TwitterTrendsProxyHandler(webapp2.RequestHandler):
+`class TwitterTrendsProxyHandler(webapp2.RequestHandler):
 	''' return the latest Twitter trends from the cache, or grabs a new set when the cache entry has expired '''
 	def get(self):
 		if memcache.get('cached_trends') is None:
