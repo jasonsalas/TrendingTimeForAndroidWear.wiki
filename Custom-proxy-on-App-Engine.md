@@ -8,17 +8,25 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 ***
 
 ### Code
-`class TwitterTrendsProxyHandler(webapp2.RequestHandler):
-	''' return the latest Twitter trends from the cache, or grabs a new set when the cache entry has expired '''
+`import webapp2
+import json
+
+from temboo.Library.Twitter.Trends import Place
+from temboo.core.session import TembooSession
+
+from google.appengine.api import memcache
+
+class TwitterTrendsProxyHandler(webapp2.RequestHandler):
+	""" return the latest Twitter trends from the cache, or grabs a new set when the cache entry has expired """
 	def get(self):
-		if memcache.get('cached_trends') is None:
+		if memcache.get("cached_trends") is None:
 			# caches the trending topics from the Twitter API for 57 minutes 
 			# (the smart watch client periodically calls this proxy endpoint every 60th minute)
-			memcache.add(key='cached_trends', value=self.get_twitter_trending_topics(), time=3420)
+			memcache.add(key="cached_trends", value=self.get_twitter_trending_topics(), time=3420)
 		
-		self.response.out.write(memcache.get('cached_trends'))
+		self.response.out.write(memcache.get("cached_trends"))
 	
-	''' call the Temboo API to get a new batch of trending topics from Twitter for the "USA" region '''
+	""" call the Temboo API to get a new batch of trending topics from Twitter for the *USA* region """
 	def get_twitter_trending_topics(self):
 		# Create a session with your Temboo account details
 		session = TembooSession(<TEMBOO_USER_ID>, <TEMBOO_APP_NAME>, <TEMBOO_APP_KEY>)
@@ -41,12 +49,12 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 
 		# manipulate the trending topics by creating a single string (only the first 5 results are returned)
 		data = json.loads(TWITTER_JSON.get_Response())
-		response_trends = ''
-		for trend in data[0]['trends'][:5]:
-			response_trends += (trend['name'] + ';')
+		response_trends = ""
+		for trend in data[0]["trends"][:5]:
+			response_trends += (trend["name"] + ";")
 			
 		return response_trends
 		
 application = webapp2.WSGIApplication([
-	('/', TwitterTrendsProxyHandler),
+	("/", TwitterTrendsProxyHandler),
 ], debug=False)`
