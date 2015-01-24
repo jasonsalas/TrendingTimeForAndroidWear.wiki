@@ -10,17 +10,9 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 ***
 
 ### Code
-`import webapp2
-import json
-from temboo.Library.Twitter.Trends import Place
-from temboo.core.session import TembooSession
-from google.appengine.api import memcache`
-
-`class TwitterTrendsProxyHandler(webapp2.RequestHandler):
-	def get(self):
+        
+        `def get(self):
 		if memcache.get("cached_trends") is None:
-			# caches the trending topics from the Twitter API for 57 minutes 
-			# (the smart watch client periodically calls this proxy endpoint every 60th minute)
 			memcache.add(key="cached_trends", value=self.get_twitter_trending_topics(), time=3420)
 		
 		self.response.out.write(memcache.get("cached_trends"))
@@ -42,7 +34,6 @@ from google.appengine.api import memcache`
 		placeInputs.set_ConsumerSecret(<CONSUMER_SECRET>)
 		placeInputs.set_ConsumerKey(<CONSUMER_KEY>)
 
-		# Execute the Choreo
 		TWITTER_JSON = placeChoreo.execute_with_results(placeInputs)
 
 		data = json.loads(TWITTER_JSON.get_Response())
