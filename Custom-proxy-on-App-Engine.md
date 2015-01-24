@@ -40,4 +40,4 @@ In Trending Time's mobile module, [a configuration activity](https://github.com/
 		for trend in data[0]["trends"][:5]:
 			response_trends += (trend["name"] + ";")	
 		return response_trends		
-application = webapp2.WSGIApplication([ ("/", TwitterTrendsProxyHandler), ], debug=False)`
+       application = webapp2.WSGIApplication([ ("/", TwitterTrendsProxyHandler), ], debug=False)`
