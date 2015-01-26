@@ -1,0 +1,1 @@
+Check out my slide deck about the [lessons I learned putting Trending Time together](http://www.slideshare.net/jasonsalas/trending-time-datadriven-watch-face-development-for-android-wear). It's a scorcher!
